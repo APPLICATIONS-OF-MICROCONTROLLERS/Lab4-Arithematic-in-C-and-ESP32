@@ -317,6 +317,23 @@ void show_error_handling_summary(void) {
     ESP_LOGI(TAG, "✅ 3. ให้คำแนะนำในการแก้ไข");
     ESP_LOGI(TAG, "✅ 4. ป้องกันโปรแกรมค้างหรือ crash");
     ESP_LOGI(TAG, "✅ 5. ใช้ enum และ struct จัดการสถานะ");
+
+    int is_valid_email(const char *email) {
+        return (strchr(email, '@') && strchr(email, '.')) ? 1 : 0;
+    }
+
+    int is_valid_phone(const char *phone) {
+        return (strlen(phone) == 10 && phone[0] == '0');
+    }
+
+    int is_valid_citizen_id(const char *id) {
+        if (strlen(id) != 13) return 0;
+        int sum = 0;
+        for (int i = 0; i < 12; i++) {
+            sum += (id[i] - '0') * (13 - i);
+        }
+        int check = (11 - (sum % 11)) % 10;
+        return (check == (id[12] - '0'));
 }
 
 void app_main(void) {
@@ -335,6 +352,17 @@ void app_main(void) {
     
     bank_scenario();
     vTaskDelay(pdMS_TO_TICKS(3000));
+
+    const char *email = "example@gmail.com";
+    const char *phone = "0812345678";
+    const char *cid = "1234567890123"; // ต้องใส่เลขที่ถูกต้องเพื่อผ่านการตรวจสอบ
+
+    printf("=== ตรวจสอบข้อมูล ===\n");
+    printf("อีเมล: %s => %s\n", email, is_valid_email(email) ? "✅ ถูกต้อง" : "❌ ไม่ถูกต้อง");
+    printf("เบอร์โทร: %s => %s\n", phone, is_valid_phone(phone) ? "✅ ถูกต้อง" : "❌ ไม่ถูกต้อง");
+    printf("บัตรประชาชน: %s => %s\n\n", cid, is_valid_citizen_id(cid) ? "✅ ถูกต้อง" : "❌ ไม่ถูกต้อง");
+
+    divide_pizza(12, 0); // ทดสอบกรณีหารด้วย 0
     
     // สรุปความรู้
     show_error_handling_summary();

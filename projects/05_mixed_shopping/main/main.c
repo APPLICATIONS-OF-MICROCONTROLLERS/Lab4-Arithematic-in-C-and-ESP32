@@ -49,6 +49,57 @@ float split_payment(float amount, int people) {
     return amount / people;
 }
 
+static const char *TAG = "MANGA_MATH";
+
+// โครงสร้างข้อมูลสินค้า
+typedef struct {
+    char name[30];          // ชื่อสินค้า
+    int quantity;           // จำนวน
+    float price_per_unit;   // ราคาต่อหน่วย
+    float total_price;      // ราคารวม
+} product_t;
+
+// ฟังก์ชันคำนวณราคาสินค้า
+void calculate_product_total(product_t *product) {
+    product->total_price = product->quantity * product->price_per_unit;
+}
+
+// ฟังก์ชันแสดงรายการสินค้า
+void display_product(const product_t *product) {
+    ESP_LOGI(TAG, "   %s: %d × %.0f = %.0f บาท", 
+             product->name, product->quantity, product->price_per_unit, product->total_price);
+}
+
+// ฟังก์ชันคำนวณราคารวมทั้งหมด
+float calculate_total_bill(product_t products[], int count) {
+    float total = 0.0;
+    for (int i = 0; i < count; i++) {
+        calculate_product_total(&products[i]);
+        total += products[i].total_price;
+    }
+    return total;
+}
+
+// ฟังก์ชันใช้ส่วนลดเป็นเปอร์เซ็นต์
+float apply_percent_discount(float total, float percent) {
+    float discount_amount = total * (percent / 100.0);
+    return total - discount_amount;
+}
+
+// ฟังก์ชันคิดภาษี VAT
+float apply_vat(float amount, float vat_percent) {
+    return amount * (1 + vat_percent / 100.0);
+}
+
+// ฟังก์ชันแบ่งจ่าย
+float split_payment(float amount, int people) {
+    if (people <= 0) {
+        ESP_LOGE(TAG, "Error: จำนวนคนต้องมากกว่า 0");
+        return 0.0;
+    }
+    return amount / people;
+}
+
 void app_main(void)
 {
     ESP_LOGI(TAG, "🛒 เริ่มต้นโปรแกรมซื้อของที่ตลาด 🛒");
@@ -64,6 +115,22 @@ void app_main(void)
     
     float discount = 20.0;      // ส่วนลด
     int people = 3;             // จำนวนคนที่จะแบ่งจ่าย
+
+    // คำนวณจำนวนถุงรวม และราคาก่อนลด
+    int total_bags = strawberry_bags + orange_bags + grape_bags;
+    float total_price = total_bags * candies_per_bag;
+
+    // คำนวณราคาหลังหักส่วนลด
+    float discount_amount = total_price * discount_percent / 100.0;
+    float net_price = total_price - discount_amount;
+
+    // คำนวณราคาต่อคน
+    float price_per_person = net_price / number_of_friends;
+
+    // แสดงผลลัพธ์
+    printf("1. ค่าใช้จ่ายรวมเป็นเท่าไร? %.2f บาท\n", total_price);
+    printf("2. หลังหักส่วนลดเหลือเท่าไร? %.2f บาท\n", net_price);
+    printf("3. แต่ละคนต้องจ่ายเท่าไร? %.2f บาท\n", price_per_person);
     
     // แสดงโจทย์
     ESP_LOGI(TAG, "📖 โจทย์:");
@@ -185,6 +252,94 @@ void app_main(void)
     
     ESP_LOGI(TAG, "🎉 จบโปรแกรมซื้อของที่ตลาด!");
     ESP_LOGI(TAG, "📖 อ่านต่อในโปรเจคถัดไป: 06_advanced_math");
+
+     ESP_LOGI(TAG, "📚 เริ่มต้นโปรแกรมซื้อการ์ตูนมังงะ 📚");
+    ESP_LOGI(TAG, "=====================================");
+
+    // ข้อมูลมังงะที่ซื้อ
+    product_t products[] = {
+        {"One Piece เล่ม 1", 1, 60.0, 0.0},
+        {"One Piece เล่ม 2", 1, 60.0, 0.0},
+        {"Demon Slayer เล่ม 1", 2, 55.0, 0.0},
+        {"Jujutsu Kaisen เล่ม 1", 1, 65.0, 0.0}
+    };
+    int product_count = sizeof(products) / sizeof(products[0]);
+
+    float discount_percent = 10.0; // ส่วนลด 10%
+    float vat_percent = 7.0;       // VAT 7%
+    int people = 2;                // แบ่งจ่าย 2 คน
+
+    // โชว์โจทย์
+    ESP_LOGI(TAG, "📖 โจทย์:");
+    for (int i = 0; i < product_count; i++) {
+        ESP_LOGI(TAG, "   - %s: %d เล่ม ราคา %.0f บาท", 
+                 products[i].name, products[i].quantity, products[i].price_per_unit);
+    }
+    ESP_LOGI(TAG, "   - ส่วนลด: %.0f%%", discount_percent);
+    ESP_LOGI(TAG, "   - ภาษี VAT: %.0f%%", vat_percent);
+    ESP_LOGI(TAG, "   - แบ่งจ่าย: %d คน", people);
+    ESP_LOGI(TAG, "");
+
+    vTaskDelay(3000 / portTICK_PERIOD_MS);
+
+    // ขั้นตอนการคำนวณ
+    ESP_LOGI(TAG, "🧮 ขั้นตอนการคิด:");
+
+    float subtotal = calculate_total_bill(products, product_count);
+    ESP_LOGI(TAG, "   1. รวมราคาสินค้าทั้งหมด:");
+    for (int i = 0; i < product_count; i++) {
+        display_product(&products[i]);
+    }
+    ESP_LOGI(TAG, "      ➜ รวมทั้งหมด: %.0f บาท", subtotal);
+    ESP_LOGI(TAG, "");
+
+    // ส่วนลด
+    float discount_amount = subtotal * (discount_percent / 100.0);
+    float discounted_total = apply_percent_discount(subtotal, discount_percent);
+    ESP_LOGI(TAG, "   2. หักส่วนลด:");
+    ESP_LOGI(TAG, "      ส่วนลด %.0f%% = %.2f บาท", discount_percent, discount_amount);
+    ESP_LOGI(TAG, "      หลังหักส่วนลด: %.2f บาท", discounted_total);
+    ESP_LOGI(TAG, "");
+
+    // VAT
+    float final_total = apply_vat(discounted_total, vat_percent);
+    float vat_amount = final_total - discounted_total;
+    ESP_LOGI(TAG, "   3. บวกภาษี VAT:");
+    ESP_LOGI(TAG, "      ภาษี %.0f%% = %.2f บาท", vat_percent, vat_amount);
+    ESP_LOGI(TAG, "      ราคารวมสุทธิ: %.2f บาท", final_total);
+    ESP_LOGI(TAG, "");
+
+    // แบ่งจ่าย
+    float per_person = split_payment(final_total, people);
+    ESP_LOGI(TAG, "   4. แบ่งจ่าย:");
+    ESP_LOGI(TAG, "      %.2f ÷ %d = %.2f บาท/คน", final_total, people, per_person);
+    ESP_LOGI(TAG, "");
+
+    // ใบเสร็จ
+    ESP_LOGI(TAG, "🧾 ใบเสร็จรับเงิน:");
+    ESP_LOGI(TAG, "   ===========================================");
+    ESP_LOGI(TAG, "   📚 ร้านมังงะเพื่อการเรียนรู้ 📚");
+    ESP_LOGI(TAG, "   ===========================================");
+    for (int i = 0; i < product_count; i++) {
+        display_product(&products[i]);
+    }
+    ESP_LOGI(TAG, "   -------------------------------------------");
+    ESP_LOGI(TAG, "   ยอดรวม:                      %.2f บาท", subtotal);
+    ESP_LOGI(TAG, "   ส่วนลด %.0f%%:                -%.2f บาท", discount_percent, discount_amount);
+    ESP_LOGI(TAG, "   รวมหลังลด:                  %.2f บาท", discounted_total);
+    ESP_LOGI(TAG, "   VAT %.0f%%:                     +%.2f บาท", vat_percent, vat_amount);
+    ESP_LOGI(TAG, "   ยอดสุทธิ:                   %.2f บาท", final_total);
+    ESP_LOGI(TAG, "   แบ่งจ่าย %d คน:              %.2f บาท/คน", people, per_person);
+    ESP_LOGI(TAG, "   ===========================================");
+    ESP_LOGI(TAG, "   ขอบคุณที่สนับสนุนการ์ตูนไทยและญี่ปุ่น 🎌");
+    ESP_LOGI(TAG, "");
+
+    ESP_LOGI(TAG, "📚 การประยุกต์ใช้:");
+    ESP_LOGI(TAG, "   ✓ ฝึกการคูณ, บวก, ลบ, หาร, คิดภาษี และส่วนลด");
+    ESP_LOGI(TAG, "   ✓ ประยุกต์ใช้ในชีวิตจริง เช่น ซื้อของ แบ่งบิล");
+    ESP_LOGI(TAG, "");
+
+    ESP_LOGI(TAG, "🎉 จบโปรแกรมซื้อการ์ตูนมังงะ!");
     
     vTaskDelay(2000 / portTICK_PERIOD_MS);
 }

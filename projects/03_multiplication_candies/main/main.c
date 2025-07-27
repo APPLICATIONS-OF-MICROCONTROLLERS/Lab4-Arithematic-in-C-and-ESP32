@@ -10,10 +10,25 @@ void app_main(void)
     ESP_LOGI(TAG, "🍬 เริ่มต้นโปรแกรมนับลูกอมในถุง 🍬");
     ESP_LOGI(TAG, "====================================");
     
-    // ประกาศตัวแปรเก็บจำนวนลูกอม
-    int number_of_bags = 5;        // จำนวนถุง
-    int candies_per_bag = 6;       // ลูกอมต่อถุง
+    // กำหนดค่าตัวแปร
+    int number_of_bags = 7;        // จำนวนถุง
+    int candies_per_bag = 8;       // ลูกอมต่อถุง
     int total_candies;             // ลูกอมทั้งหมด
+
+    int strawberry_bags = 3;    // ถุงรสสตรอเบอร์รี่
+    int orange_bags = 2;        // ถุงรสส้ม
+    int grape_bags = 4;         // ถุงรสองุ่น
+
+    ESP_LOGI(TAG, "🍓 สตรอเบอร์รี่: %d ถุง = %d เม็ด", 
+            strawberry_bags, strawberry_bags * candies_per_bag);
+    ESP_LOGI(TAG, "🍊 รสส้ม: %d ถุง = %d เม็ด", 
+            orange_bags, orange_bags * candies_per_bag);
+    ESP_LOGI(TAG, "🍇 รสองุ่น: %d ถุง = %d เม็ด", 
+            grape_bags, grape_bags * candies_per_bag);
+
+
+    int total_bags = strawberry_bags + orange_bags + grape_bags;
+    int total_candies = total_bags * candies_per_bag;
     
     // แสดงข้อมูลเริ่มต้น
     ESP_LOGI(TAG, "📖 โจทย์:");
@@ -54,7 +69,7 @@ void app_main(void)
     ESP_LOGI(TAG, "   การคูณ: %d × %d = %d", number_of_bags, candies_per_bag, total_candies);
     
     // แสดงการบวกซ้ำๆ
-    ESP_LOGI(TAG, "   การบวกซ้ำๆ: ", );
+    ESP_LOGI(TAG, "   การบวกซ้ำๆ:");
     int sum_check = 0;
     for (int i = 1; i <= number_of_bags; i++) {
         sum_check += candies_per_bag;
@@ -106,8 +121,7 @@ void app_main(void)
     // แนวคิดขั้นสูง
     ESP_LOGI(TAG, "🎓 แนวคิดขั้นสูง:");
     ESP_LOGI(TAG, "   1. การคูณมีคุณสมบัติการสับเปลี่ยน:");
-    ESP_LOGI(TAG, "      %d × %d = %d × %d = %d", 
-             number_of_bags, candies_per_bag, candies_per_bag, number_of_bags, total_candies);
+    ESP_LOGI(TAG, "      %d × %d = %d × %d = %d", number_of_bags, candies_per_bag, candies_per_bag, number_of_bags, total_candies);
     ESP_LOGI(TAG, "   2. การคูณด้วย 0 จะได้ 0 เสมอ:");
     ESP_LOGI(TAG, "      %d × 0 = 0 (ไม่มีถุงลูกอม)", number_of_bags);
     ESP_LOGI(TAG, "   3. การคูณด้วย 1 จะได้ตัวเลขเดิม:");
@@ -125,6 +139,21 @@ void app_main(void)
     
     ESP_LOGI(TAG, "🎉 จบโปรแกรมนับลูกอมในถุง!");
     ESP_LOGI(TAG, "📖 อ่านต่อในโปรเจคถัดไป: 04_division_cookies");
-    
+
+    // เพิ่มการแสดงตารางสูตรคูณ:
+    ESP_LOGI(TAG, "📊 ตารางสูตรคูณของ %d:", candies_per_bag);
+    for (int i = 1; i <= 10; i++) {
+        ESP_LOGI(TAG, "   %d x %d = %d", i, candies_per_bag, i * candies_per_bag);
+    }
+
+    // คำนวณการแจกลูกอม:
+    int friends = 12;           // จำนวนเพื่อน
+    int candies_per_friend = total_candies / friends;  // ลูกอมต่อคน
+    int remaining_candies = total_candies % friends;   // ลูกอมที่เหลือ
+
+    ESP_LOGI(TAG, "👥 แจกให้เพื่อน %d คน:", friends);
+    ESP_LOGI(TAG, "   คนละ %d เม็ด", candies_per_friend);
+    ESP_LOGI(TAG, "   เหลือ %d เม็ด", remaining_candies);
+
     vTaskDelay(2000 / portTICK_PERIOD_MS);
 }

@@ -187,6 +187,73 @@ void app_main(void) {
     
     // โบนัสท้าทาย
     calculate_triangle_bonus();
+
+     // === ส่วนที่ 1: พื้นฐานเดิม ===
+    int strawberry_bags = 3;
+    int orange_bags = 2;
+    int grape_bags = 4;
+    int candies_per_bag = 8;
+    int discount_percent = 10;
+    int number_of_friends = 12;
+
+    int total_bags = strawberry_bags + orange_bags + grape_bags;
+    float total_price = total_bags * candies_per_bag;
+    float discount_amount = total_price * discount_percent / 100.0;
+    float net_price = total_price - discount_amount;
+    float price_per_person = net_price / number_of_friends;
+
+    printf("=== คำนวณค่าใช้จ่าย ===\n");
+    printf("1. ค่าใช้จ่ายรวม: %.2f บาท\n", total_price);
+    printf("2. หลังหักส่วนลด: %.2f บาท\n", net_price);
+    printf("3. เฉลี่ยต่อคน: %.2f บาท\n\n", price_per_person);
+
+    // === ส่วนที่ 2: พื้นที่สามเหลี่ยม ===
+    float base = 10.0;
+    float height = 5.0;
+    float triangle_area = 0.5 * base * height;
+
+    printf("=== พื้นที่สามเหลี่ยม ===\n");
+    printf("ฐาน = %.2f, สูง = %.2f\n", base, height);
+    printf("พื้นที่ = 0.5 × %.2f × %.2f = %.2f ตร.ม.\n\n", base, height, triangle_area);
+
+    // === ส่วนที่ 3: ปริมาตรทรงกรวย ===
+    float radius = 3.0;
+    float cone_height = 7.0;
+    float cone_volume = (M_PI * radius * radius * cone_height) / 3;
+
+    printf("=== ปริมาตรทรงกรวย ===\n");
+    printf("รัศมี = %.2f, สูง = %.2f\n", radius, cone_height);
+    printf("ปริมาตร = (π × %.2f² × %.2f) ÷ 3 = %.2f ลบ.ม.\n\n", radius, cone_height, cone_volume);
+
+    // === ส่วนที่ 4: แปลงหน่วย (เมตร -> ตารางเมตร -> ไร่) ===
+    float width_m = 40.0;
+    float length_m = 50.0;
+    float area_sqm = width_m * length_m;
+    float area_rai = area_sqm / 1600.0;
+
+    printf("=== แปลงหน่วย ===\n");
+    printf("ขนาดพื้นที่: %.2f × %.2f = %.2f ตร.ม.\n", width_m, length_m, area_sqm);
+    printf("คิดเป็น %.2f ไร่\n\n", area_rai);
+
+    // === ส่วนที่ 5: สนามฟุตบอล ===
+    float field_width = 60.0;
+    float field_length = 100.0;
+    float field_area = field_width * field_length;
+    float field_perimeter = 2 * (field_width + field_length);
+
+    printf("=== สนามฟุตบอล ===\n");
+    printf("พื้นที่: %.0f × %.0f = %.0f ตร.ม.\n", field_length, field_width, field_area);
+    printf("ปริเมตร: 2×(%.0f+%.0f) = %.0f ม.\n\n", field_length, field_width, field_perimeter);
+
+    // === ส่วนที่ 6: สระน้ำกลม ===
+    float pool_radius = 5.0;
+    float pool_depth = 2.0;
+    float pool_area = M_PI * pow(pool_radius, 2);
+    float pool_volume = pool_area * pool_depth;
+
+    printf("=== สระน้ำกลม ===\n");
+    printf("พื้นที่ผิวน้ำ: π × %.0f² = %.2f ตร.ม.\n", pool_radius, pool_area);
+    printf("ปริมาตรน้ำ: π × %.0f² × %.0f = %.2f ลบ.ม.\n", pool_radius, pool_depth, pool_volume);
     
     ESP_LOGI(TAG, "\n✅ เสร็จสิ้นการคำนวณทั้งหมด!");
     ESP_LOGI(TAG, "🎓 ได้เรียนรู้: คณิตศาสตร์ขั้นสูง, struct, #define, และฟังก์ชันคณิตศาสตร์");

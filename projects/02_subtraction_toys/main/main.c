@@ -11,10 +11,18 @@ void app_main(void)
     ESP_LOGI(TAG, "=========================================");
     
     // ประกาศตัวแปรเก็บจำนวนของเล่น
-    int toys_have = 8;        // ของเล่นที่น้องมีอยู่
-    int toys_give_away = 3;   // ของเล่นที่แจกให้เพื่อน
+    int toys_have = 15;        // ของเล่นที่น้องมีอยู่
+    int toys_give_away = 7;   // ของเล่นที่แจกให้เพื่อน
     int toys_remaining;       // ของเล่นที่เหลือ
-    
+
+    int dolls = 5;        // ตุ๊กตา
+    int robots = 2;       // หุ่นยนต์
+    int total_toys = toys_have + dolls + robots;
+
+    ESP_LOGI(TAG, "🪆 ตุ๊กตา: %d ตัว", dolls);
+    ESP_LOGI(TAG, "🤖 หุ่นยนต์: %d ตัว", robots);
+    ESP_LOGI(TAG, "🎯 ของเล่นทั้งหมด: %d ชิ้น", total_toys);
+
     // แสดงข้อมูลเริ่มต้น
     ESP_LOGI(TAG, "📖 โจทย์:");
     ESP_LOGI(TAG, "   น้องมีของเล่น: %d ชิ้น", toys_have);
@@ -35,6 +43,13 @@ void app_main(void)
     
     // คำนวณผลลัพธ์ (การลบ)
     toys_remaining = toys_have - toys_give_away;
+
+    if (toys_have >= toys_give_away) {
+        ESP_LOGI(TAG, "✅ ของเล่นพอแจก");
+    } else {
+        ESP_LOGI(TAG, "❌ ของเล่นไม่พอ! ขาดไป %d ชิ้น", 
+                toys_give_away - toys_have);
+    }
     
     // แสดงขั้นตอนการคิด
     ESP_LOGI(TAG, "🧮 ขั้นตอนการคิด:");
@@ -102,6 +117,21 @@ void app_main(void)
     
     ESP_LOGI(TAG, "🎉 จบโปรแกรมนับของเล่นของน้อง!");
     ESP_LOGI(TAG, "📖 อ่านต่อในโปรเจคถัดไป: 03_multiplication_candies");
-    
+
+    // แบบฝึกหัดที่ 4: คำถามให้คิด
+    // หากน้องอยากแจกของเล่นให้เพื่อน 10 คน คนละ 2 ชิ้น:
+    // 1 ต้องมีของเล่นกี่ชิ้น?
+    int toys_at_have;
+    int toys_give_friends = 2;
+
+    ESP_LOGI(TAG, "   ถ้าน้องอยากแจกของเล่นให้เพื่อน 10 คน คนละ %d ชิ้น:", toys_give_friends);
+    ESP_LOGI(TAG, "   ต้องมีของเล่นอย่างน้อย %d ชิ้น", toys_give_friends * 10);
+
+    // ถ้ามี 15 ชิ้น จะขาดกี่ชิ้น?
+    int toys_at_had = 15;
+    int total_give = toys_give_friends * 10;
+    int toys_needed = total_give - toys_at_had;
+    ESP_LOGI(TAG, "   ถ้าน้องมีของเล่น %d ชิ้น จะขาด %d ชิ้น", toys_at_had, toys_needed);
+
     vTaskDelay(2000 / portTICK_PERIOD_MS);
 }
