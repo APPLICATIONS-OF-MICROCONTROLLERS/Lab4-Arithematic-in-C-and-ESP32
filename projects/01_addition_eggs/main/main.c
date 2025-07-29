@@ -12,9 +12,11 @@ void app_main(void)
     ESP_LOGI(TAG, "=====================================");
     
     // ประกาศตัวแปรเก็บจำนวนไข่
-    int eggs_already_have = 4;    // ไข่ไก่ที่แม่มีอยู่แล้ว
-    int eggs_new_today = 2;       // ไข่ไก่ที่ไก่ออกวันนี้
+    int eggs_already_have = 8;    // เพิ่มเป็น 8 ฟอง
+    int eggs_new_today = 3;       // เพิ่มเป็น 3 ฟอง
     int total_eggs;               // ไข่ไก่ทั้งหมด
+    int duck_eggs = 3;            // ไข่เป็ดที่แม่มี
+    int total_all_eggs;           // ไข่ทั้งหมด (ไก่ + เป็ด)
     
     // แสดงข้อมูลเริ่มต้น
     ESP_LOGI(TAG, "📖 โจทย์:");
@@ -28,6 +30,11 @@ void app_main(void)
     
     // คำนวณผลรวม (การบวก)
     total_eggs = eggs_already_have + eggs_new_today;
+    total_all_eggs = total_eggs + duck_eggs;
+
+    // แสดงผลไข่เป็ด
+    ESP_LOGI(TAG, "🦆 และแม่มีไข่เป็ด: %d ฟอง", duck_eggs);
+    ESP_LOGI(TAG, "🥚 ไข่ทั้งหมด (ไก่+เป็ด): %d ฟอง", total_all_eggs);
     
     // แสดงขั้นตอนการคิด
     ESP_LOGI(TAG, "🧮 ขั้นตอนการคิด:");
@@ -77,6 +84,52 @@ void app_main(void)
     
     ESP_LOGI(TAG, "🎉 จบโปรแกรมนับไข่ไก่ของแม่!");
     ESP_LOGI(TAG, "📖 อ่านต่อในโปรเจคถัดไป: 02_subtraction_toys");
+
+    // 🌟 โจทย์เพิ่มเติม: ดาวในท้องฟ้า
+ESP_LOGI(TAG, "🌌 เริ่มต้นโจทย์ดวงดาวบนท้องฟ้า 🌌");
+ESP_LOGI(TAG, "---------------------------------------");
+
+// ประกาศตัวแปรนับจำนวนดาว
+int stars_last_night = 12;
+int stars_tonight = 5;
+int total_stars_seen = stars_last_night + stars_tonight;
+
+// แสดงข้อมูลโจทย์
+ESP_LOGI(TAG, "📖 โจทย์:");
+ESP_LOGI(TAG, "   เมื่อคืนนี้เห็นดาว: %d ดวง", stars_last_night);
+ESP_LOGI(TAG, "   คืนนี้มีดาวเพิ่มขึ้นอีก: %d ดวง", stars_tonight);
+ESP_LOGI(TAG, "   ❓ คืนนี้เห็นดาวทั้งหมดกี่ดวง?");
+ESP_LOGI(TAG, "");
+
+vTaskDelay(3000 / portTICK_PERIOD_MS);
+
+// ขั้นตอนการคิด
+ESP_LOGI(TAG, "🧮 ขั้นตอนการคิด:");
+ESP_LOGI(TAG, "   ดาวที่เห็นเมื่อคืน + ดาวเพิ่มคืนนี้");
+ESP_LOGI(TAG, "   = %d + %d", stars_last_night, stars_tonight);
+ESP_LOGI(TAG, "   = %d ดวง", total_stars_seen);
+ESP_LOGI(TAG, "");
+
+// คำตอบ
+ESP_LOGI(TAG, "✅ คำตอบ:");
+ESP_LOGI(TAG, "   คืนนี้มองเห็นดาวทั้งหมด %d ดวง", total_stars_seen);
+ESP_LOGI(TAG, "");
+
+// ภาพประกอบ
+ESP_LOGI(TAG, "🎨 ภาพประกอบ:");
+ESP_LOGI(TAG, "   ดาวเมื่อคืน: 🌟🌟🌟🌟 (%d ดวง)", stars_last_night);
+ESP_LOGI(TAG, "   ดาวใหม่คืนนี้: 🌟🌟 (%d ดวง)", stars_tonight);
+ESP_LOGI(TAG, "   รวมทั้งหมด: 🌟🌟🌟🌟🌟🌟 (%d ดวง)", total_stars_seen);
+ESP_LOGI(TAG, "");
+
+// สรุปการเรียนรู้เพิ่มเติม
+ESP_LOGI(TAG, "📚 สิ่งที่เรียนรู้เพิ่มเติม:");
+ESP_LOGI(TAG, "   - การประยุกต์ความรู้คณิตศาสตร์ในสถานการณ์ต่าง ๆ");
+ESP_LOGI(TAG, "   - การเขียนโปรแกรมให้สนุกและเข้าใจง่าย");
+ESP_LOGI(TAG, "");
+
+// จบโจทย์ดวงดาว
+ESP_LOGI(TAG, "🎉 จบโจทย์ดาวในท้องฟ้าแล้ว!");
     
     // รอสักครู่ก่อนจบโปรแกรม
     vTaskDelay(2000 / portTICK_PERIOD_MS);
