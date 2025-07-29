@@ -11,9 +11,15 @@ void app_main(void)
     ESP_LOGI(TAG, "=========================================");
     
     // ประกาศตัวแปรเก็บจำนวนของเล่น
-    int toys_have = 8;        // ของเล่นที่น้องมีอยู่
-    int toys_give_away = 3;   // ของเล่นที่แจกให้เพื่อน
+    int toys_have = 15;        // ของเล่นที่น้องมีอยู่
+    int toys_give_away = 7;   // ของเล่นที่แจกให้เพื่อน
     int toys_remaining;       // ของเล่นที่เหลือ
+    int dolls = 5;        // ตุ๊กตา
+    int robots = 2;       // หุ่นยนต์
+    int total_toys = toys_have + dolls + robots;
+    int friends = 10;
+    int toys_per_friend = 2;
+    int toys_needed = friends * toys_per_friend;
     
     // แสดงข้อมูลเริ่มต้น
     ESP_LOGI(TAG, "📖 โจทย์:");
@@ -53,6 +59,19 @@ void app_main(void)
     ESP_LOGI(TAG, "   ของเล่นเดิม: 🧸🚗🎲🧩🎮🧸🚁🎯 (%d ชิ้น)", toys_have);
     ESP_LOGI(TAG, "   แจกให้เพื่อน: 🧸🚗🎲 (%d ชิ้น)", toys_give_away);
     ESP_LOGI(TAG, "   เหลืออยู่:   🧩🎮🧸🚁🎯 (%d ชิ้น)", toys_remaining);
+    ESP_LOGI(TAG, "🪆 ตุ๊กตา: %d ตัว", dolls);
+    ESP_LOGI(TAG, "🤖 หุ่นยนต์: %d ตัว", robots);
+    ESP_LOGI(TAG, "🎯 ของเล่นทั้งหมด: %d ชิ้น", total_toys);
+    ESP_LOGI(TAG, "");
+
+    ESP_LOGI(TAG, "❓ ถ้าอยากแจกเพื่อน %d คน คนละ %d ชิ้น", friends, toys_per_friend);
+    ESP_LOGI(TAG, "➡️ ต้องมีของเล่นทั้งหมด: %d ชิ้น", toys_needed);
+    if (toys_have >= toys_needed) {
+        ESP_LOGI(TAG, "✅ ของเล่นพอสำหรับแจก");
+    } else {
+        int shortage = toys_needed - toys_have;
+        ESP_LOGI(TAG, "⚠️ ของเล่นไม่พอ! ขาดอีก %d ชิ้น", shortage);
+    }
     ESP_LOGI(TAG, "");
     
     // ตัวอย่างเพิ่มเติม

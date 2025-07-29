@@ -11,10 +11,11 @@ void app_main(void)
     ESP_LOGI(TAG, "================================");
     
     // ประกาศตัวแปรเก็บจำนวนคุกกี้
-    int total_cookies = 12;        // คุกกี้ทั้งหมด
-    int number_of_friends = 4;     // จำนวนเพื่อน
+    int total_cookies = 24;        // คุกกี้ทั้งหมด
+    int number_of_friends = 6;     // จำนวนเพื่อน
     int cookies_per_person;        // คุกกี้ต่อคน
     int remaining_cookies;         // คุกกี้ที่เหลือ
+    int cookies = 30;
     
     // แสดงข้อมูลเริ่มต้น
     ESP_LOGI(TAG, "📖 โจทย์:");
@@ -56,6 +57,19 @@ void app_main(void)
         ESP_LOGI(TAG, "   มีคุกกี้เหลือ %d ชิ้น (ไม่สามารถแบ่งได้เท่าๆ กัน)", remaining_cookies);
     } else {
         ESP_LOGI(TAG, "   แบ่งได้พอดี ไม่มีเหลือ");
+    }
+    if (remaining_cookies == 0) {
+        ESP_LOGI(TAG, "✅ หารลงตัว! ทุกคนได้เท่ากัน");
+    } else {
+        ESP_LOGI(TAG, "⚠️ หารไม่ลงตัว! เหลือ %d ชิ้น", remaining_cookies);
+    }
+    ESP_LOGI(TAG, "🔍 คุกกี้ %d ชิ้น หารลงตัวกับ:", cookies);
+
+    for (int people = 1; people <= 10; people++) {
+        if (cookies % people == 0) {
+            ESP_LOGI(TAG, "   ✅ %d คน → คนละ %d ชิ้น", 
+                    people, cookies / people);
+        }
     }
     ESP_LOGI(TAG, "");
     

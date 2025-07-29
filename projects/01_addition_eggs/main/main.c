@@ -12,15 +12,20 @@ void app_main(void)
     ESP_LOGI(TAG, "=====================================");
     
     // ประกาศตัวแปรเก็บจำนวนไข่
-    int eggs_already_have = 4;    // ไข่ไก่ที่แม่มีอยู่แล้ว
-    int eggs_new_today = 2;       // ไข่ไก่ที่ไก่ออกวันนี้
+    int eggs_already_have = 8;    // ไข่ไก่ที่แม่มีอยู่แล้ว
+    int eggs_new_today = 3;       // ไข่ไก่ที่ไก่ออกวันนี้
     int total_eggs;               // ไข่ไก่ทั้งหมด
-    
+    int duck_eggs = 3;            // ไข่เป็ดที่แม่มี
+    int total_all_eggs;           // ไข่ทั้งหมด (ไก่ + เป็ด)
+    int apples_in_basket = 5;     // แอปเปิ้ลในตะกร้า
+    int apples_bought = 2;        // แอปเปิ้ลที่ซื้อเพิ่ม
+    int total_apples;             // แอปเปิ้ลในตะกร้าทั้งหมด
+
     // แสดงข้อมูลเริ่มต้น
     ESP_LOGI(TAG, "📖 โจทย์:");
-    ESP_LOGI(TAG, "   แม่มีไข่ไก่อยู่แล้ว: %d ฟอง", eggs_already_have);
-    ESP_LOGI(TAG, "   เมื่อเช้าไก่ออกไข่เพิ่ม: %d ฟอง", eggs_new_today);
-    ESP_LOGI(TAG, "   ❓ วันนี้แม่มีไข่ไก่รวมกี่ฟอง?");
+    ESP_LOGI(TAG, "   แม่มีแอปเปิ้ลในตะกร้าอยู่แล้ว: %d ผล", apples_in_basket);
+    ESP_LOGI(TAG, "   เมื่อเช้าแม่ซื้อแอปเปิ้ลเพิ่ม: %d ผล", apples_bought);
+    ESP_LOGI(TAG, "   ❓ วันนี้แม่มีแอปเปิ้ลในตะกร้ารวมกี่ผล?");
     ESP_LOGI(TAG, "");
     
     // รอสักครู่เพื่อให้อ่านโจทย์
@@ -28,24 +33,26 @@ void app_main(void)
     
     // คำนวณผลรวม (การบวก)
     total_eggs = eggs_already_have + eggs_new_today;
-    
+    total_all_eggs = total_eggs + duck_eggs;
+    total_apples = apples_in_basket + apples_bought;
+
     // แสดงขั้นตอนการคิด
     ESP_LOGI(TAG, "🧮 ขั้นตอนการคิด:");
-    ESP_LOGI(TAG, "   ไข่ไก่ที่มีอยู่ + ไข่ไก่ที่ออกใหม่");
-    ESP_LOGI(TAG, "   = %d + %d", eggs_already_have, eggs_new_today);
-    ESP_LOGI(TAG, "   = %d ฟอง", total_eggs);
+    ESP_LOGI(TAG, "   แอปเปิ้ลในตะกร้า + แอปเปิ้ลที่ซื้อเพิ่ม");
+    ESP_LOGI(TAG, "   = %d + %d", apples_in_basket, apples_bought);
+    ESP_LOGI(TAG, "   = %d ผล", total_apples);
     ESP_LOGI(TAG, "");
     
     // แสดงคำตอบ
     ESP_LOGI(TAG, "✅ คำตอบ:");
-    ESP_LOGI(TAG, "   วันนี้แม่มีไข่ไก่ทั้งหมด %d ฟอง", total_eggs);
+    ESP_LOGI(TAG, "   วันนี้แม่มีแอปเปิ้ลในตะกร้าทั้งหมด %d ผล", total_apples);
     ESP_LOGI(TAG, "");
     
     // แสดงภาพประกอบ (ASCII Art)
     ESP_LOGI(TAG, "🎨 ภาพประกอบ:");
-    ESP_LOGI(TAG, "   ไข่เดิม: 🥚🥚🥚🥚 (%d ฟอง)", eggs_already_have);
-    ESP_LOGI(TAG, "   ไข่ใหม่: 🥚🥚 (%d ฟอง)", eggs_new_today);
-    ESP_LOGI(TAG, "   รวม:    🥚🥚🥚🥚🥚🥚 (%d ฟอง)", total_eggs);
+    ESP_LOGI(TAG, "   แอปเปิ้ลเดิม: 🍎🍎🍎🍎🍎 (%d ผล)", apples_in_basket);
+    ESP_LOGI(TAG, "   แอปเปิ้ลใหม่: 🍎🍎 (%d ผล)", apples_bought);
+    ESP_LOGI(TAG, "   รวม:    🍎🍎🍎🍎🍎🍎🍎 (%d ผล)", total_apples);
     ESP_LOGI(TAG, "");
     
     // ตัวอย่างเพิ่มเติม

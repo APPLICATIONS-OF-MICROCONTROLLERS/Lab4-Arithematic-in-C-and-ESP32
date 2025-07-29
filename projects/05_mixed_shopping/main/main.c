@@ -36,6 +36,7 @@ float calculate_total_bill(product_t products[], int count) {
 }
 
 // ฟังก์ชันใช้ส่วนลด
+// ฟังก์ชันใช้ส่วนลด
 float apply_discount(float total, float discount) {
     return total - discount;
 }
@@ -58,11 +59,14 @@ void app_main(void)
     product_t products[] = {
         {"แอปเปิ้ล", 6, 15.0, 0.0},
         {"กล้วย", 12, 8.0, 0.0},
-        {"ส้ม", 8, 12.0, 0.0}
+        {"ส้ม", 8, 12.0, 0.0},
+        {"มะพร้าว", 2, 25.0, 0.0}
     };
     int product_count = sizeof(products) / sizeof(products[0]);
     
-    float discount = 20.0;      // ส่วนลด
+    float subtotal = calculate_total_bill(products, product_count);
+    float discount_percent = 10.0;   // ส่วนลด 10%
+    float discount = subtotal * discount_percent / 100.0;
     int people = 3;             // จำนวนคนที่จะแบ่งจ่าย
     
     // แสดงโจทย์
@@ -82,8 +86,6 @@ void app_main(void)
     ESP_LOGI(TAG, "🧮 ขั้นตอนการคิด:");
     ESP_LOGI(TAG, "   1. คำนวณราคาแต่ละสินค้า (การคูณ):");
     
-    float subtotal = calculate_total_bill(products, product_count);
-    
     for (int i = 0; i < product_count; i++) {
         ESP_LOGI(TAG, "      %s: %d × %.0f = %.0f บาท", 
                  products[i].name, products[i].quantity, 
@@ -93,21 +95,29 @@ void app_main(void)
     
     // รวมราคาทั้งหมด
     ESP_LOGI(TAG, "   2. รวมราคาทั้งหมด (การบวก):");
-    ESP_LOGI(TAG, "      %.0f + %.0f + %.0f = %.0f บาท", 
+    ESP_LOGI(TAG, "      %.0f + %.0f + %.0f + %.0f = %.0f บาท", 
              products[0].total_price, products[1].total_price, 
-             products[2].total_price, subtotal);
+             products[2].total_price, products[3].total_price,subtotal);
     ESP_LOGI(TAG, "");
     
     // หักส่วนลด
     float discounted_total = apply_discount(subtotal, discount);
     ESP_LOGI(TAG, "   3. หักส่วนลด (การลบ):");
-    ESP_LOGI(TAG, "      %.0f - %.0f = %.0f บาท", subtotal, discount, discounted_total);
+    ESP_LOGI(TAG, "       %.0f - %.0f%% = %.2f บาท", subtotal, discount_percent, discounted_total);
+    ESP_LOGI(TAG, "");
+
+    // คำนวณภาษี VAT 7%
+    float vat_percent = 7.0;   // VAT 7%
+    float vat = discounted_total * vat_percent / 100.0;
+    float vat_total = discounted_total + vat;
+    ESP_LOGI(TAG, "   4. เพิ่มภาษี (การบวก):");
+    ESP_LOGI(TAG, "       %.2f + %.0f%% = %.2f บาท", discounted_total, vat_percent, vat_total);
     ESP_LOGI(TAG, "");
     
     // แบ่งจ่าย
     float per_person = split_payment(discounted_total, people);
-    ESP_LOGI(TAG, "   4. แบ่งจ่าย (การหาร):");
-    ESP_LOGI(TAG, "      %.0f ÷ %d = %.2f บาท/คน", discounted_total, people, per_person);
+    ESP_LOGI(TAG, "   5. แบ่งจ่าย (การหาร):");
+    ESP_LOGI(TAG, "      %.2f ÷ %d = %.2f บาท/คน", discounted_total, people, per_person);
     ESP_LOGI(TAG, "");
     
     // แสดงใบเสร็จ
@@ -124,7 +134,8 @@ void app_main(void)
     ESP_LOGI(TAG, "   ยอดรวม:                    %.0f บาท", subtotal);
     ESP_LOGI(TAG, "   ส่วนลด:                     -%.0f บาท", discount);
     ESP_LOGI(TAG, "   ========================================");
-    ESP_LOGI(TAG, "   ยอดสุทธิ:                   %.0f บาท", discounted_total);
+    ESP_LOGI(TAG, "   ยอดสุทธิ:                   %.2f บาท", discounted_total);
+    ESP_LOGI(TAG, "   ภาษี 7%%:                   %.2f บาท", vat_total);
     ESP_LOGI(TAG, "   แบ่งจ่าย %d คน:              %.2f บาท/คน", people, per_person);
     ESP_LOGI(TAG, "   ========================================");
     ESP_LOGI(TAG, "   ขอบคุณที่ใช้บริการ 😊");

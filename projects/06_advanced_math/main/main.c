@@ -129,6 +129,43 @@ void calculate_triangle_bonus(void) {
     ESP_LOGI(TAG, "╚═══════════════════════════════════════╝");
 }
 
+// 🍦 คำนวณปริมาตรทรงกรวย
+void calculate_cone(void) {
+    double radius = 7.0;
+    double height = 12.0;
+    double base_area = PI * radius * radius;
+    double volume = (1.0 / 3.0) * base_area * height;
+
+    ESP_LOGI(TAG, "\n🍦 ทรงกรวย");
+    ESP_LOGI(TAG, "╔══════════════════════════════════════╗");
+    ESP_LOGI(TAG, "║           ทรงกรวย                 ║");
+    ESP_LOGI(TAG, "╠══════════════════════════════════════╣");
+    ESP_LOGI(TAG, "║ 📏 รัศมี: %.2f ซม.", radius);
+    ESP_LOGI(TAG, "║ 📏 ความสูง: %.2f ซม.", height);
+    ESP_LOGI(TAG, "║ 📐 พื้นที่ฐาน: π×%.0f² = %.2f ตร.ซม.",
+             radius, base_area);
+    ESP_LOGI(TAG, "║ 🔺 ปริมาตร: ⅓×%.2f×%.2f = %.2f ลบ.ซม.",
+             base_area, height, volume);
+    ESP_LOGI(TAG, "║ 💧 เท่ากับ: %.3f ลิตร", volume / 1000.0);
+    ESP_LOGI(TAG, "╚══════════════════════════════════════╝");
+}
+
+// 🌾 แปลงหน่วย เมตร → ตร.ม. → ไร่
+void convert_area_units(void) {
+    double length = 100.0;
+    double width = 50.0;
+    double area_m2 = length * width;
+    double area_rai = area_m2 / SQUARE_METERS_TO_RAI;
+
+    ESP_LOGI(TAG, "\n🌾 การแปลงหน่วยพื้นที่");
+    ESP_LOGI(TAG, "╔════════════════════════════════════╗");
+    ESP_LOGI(TAG, "║ 📏 ยาว: %.2f ม.", length);
+    ESP_LOGI(TAG, "║ 📏 กว้าง: %.2f ม.", width);
+    ESP_LOGI(TAG, "║ 📐 พื้นที่: %.2f ตร.ม.", area_m2);
+    ESP_LOGI(TAG, "║ 🌾 เท่ากับ: %.4f ไร่", area_rai);
+    ESP_LOGI(TAG, "╚════════════════════════════════════╝");
+}
+
 void app_main(void) {
     ESP_LOGI(TAG, "🚀 เริ่มต้นโปรแกรมคณิตศาสตร์ขั้นสูง!");
     ESP_LOGI(TAG, "📐 การคำนวณพื้นที่และปริมาตร\n");
@@ -187,6 +224,14 @@ void app_main(void) {
     
     // โบนัสท้าทาย
     calculate_triangle_bonus();
+
+    // ปริมาตรกรวย
+    calculate_cone();
+    vTaskDelay(pdMS_TO_TICKS(1000));
+
+    // แปลงเมตร -> ตร.ม. -> ไร่
+    convert_area_units();
+    vTaskDelay(pdMS_TO_TICKS(1000));
     
     ESP_LOGI(TAG, "\n✅ เสร็จสิ้นการคำนวณทั้งหมด!");
     ESP_LOGI(TAG, "🎓 ได้เรียนรู้: คณิตศาสตร์ขั้นสูง, struct, #define, และฟังก์ชันคณิตศาสตร์");
