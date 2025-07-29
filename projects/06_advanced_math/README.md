@@ -1,98 +1,72 @@
-#include <stdio.h>
-#include <math.h>
-#include "esp_log.h"
-#include "freertos/FreeRTOS.h"
-#include "freertos/task.h"
+# โปรเจค 6: คณิตศาสตร์ขั้นสูง - คำนวณพื้นที่และปริมาตร 📐
 
-static const char *TAG = "MATH_ADVANCED";
-#define PI 3.14159265359
-#define SQUARE_METERS_PER_RAI 1600.0
+## 🎯 โจทย์
+คำนวณสิ่งต่างๆ ต่อไปนี้:
 
-typedef struct {
-    char name[50];
-    double length;
-    double width;
-    double height;
-} shape_t;
+### 1. สนามฟุตบอล 🏟️
+- **ความยาว**: 100 เมตร
+- **ความกว้าง**: 60 เมตร
+- **คำนวณ**: พื้นที่และความยาวรั้วรอบสนาม
 
-// ✅ สี่เหลี่ยม
-void calculate_rectangle(shape_t shape) {
-    double area = shape.length * shape.width;
-    double perimeter = 2 * (shape.length + shape.width);
-    double rai = area / SQUARE_METERS_PER_RAI;
+### 2. สระน้ำกลม 🏊‍♀️
+- **รัศมี**: 5 เมตร
+- **ความลึก**: 2 เมตร
+- **คำนวณ**: พื้นที่ผิวน้ำและปริมาตรน้ำ
 
-    ESP_LOGI(TAG, "\n=== %s ===", shape.name);
-    ESP_LOGI(TAG, "พื้นที่: %.2f × %.2f = %.2f ตร.ม.", shape.length, shape.width, area);
-    ESP_LOGI(TAG, "ปริเมตร: 2×(%.0f+%.0f) = %.2f ม.", shape.length, shape.width, perimeter);
-    ESP_LOGI(TAG, "เท่ากับ: %.4f ไร่", rai);
-}
+### 3. กล่องของขวัญ 🎁
+- **ความยาว**: 20 ซม.
+- **ความกว้าง**: 15 ซม.
+- **ความสูง**: 10 ซม.
+- **คำนวณ**: ปริมาตรและพื้นที่ผิว
 
-// ✅ วงกลม
-void calculate_circle(shape_t shape) {
-    double r = shape.length;
-    double area = PI * r * r;
-    double volume = area * shape.height;
+## 🧮 การคิด
+- สี่เหลี่ยม: พื้นที่ = ยาว × กว้าง, ปริเมตร = 2×(ยาว+กว้าง)
+- วงกลม: พื้นที่ = π×r², ปริมาตรทรงกระบอก = π×r²×h
+- ทรงผีเสื้อ: ปริมาตร = ยาว×กว้าง×สูง
 
-    ESP_LOGI(TAG, "\n=== %s ===", shape.name);
-    ESP_LOGI(TAG, "พื้นที่ผิวน้ำ: π × %.0f² = %.2f ตร.ม.", r, area);
-    ESP_LOGI(TAG, "ปริมาตรน้ำ: π × %.0f² × %.0f = %.2f ลบ.ม.", r, shape.height, volume);
-}
+## 💻 การเขียนโปรแกรม
 
-// ✅ กล่อง
-void calculate_box(shape_t shape) {
-    double volume = shape.length * shape.width * shape.height;
-    ESP_LOGI(TAG, "\n=== %s ===", shape.name);
-    ESP_LOGI(TAG, "ปริมาตรกล่อง: %.0f×%.0f×%.0f = %.2f ลบ.ซม.", shape.length, shape.width, shape.height, volume);
-    ESP_LOGI(TAG, "เท่ากับ: %.2f ลิตร", volume / 1000.0);
-}
+### สิ่งที่จะเรียนรู้:
+- การใช้ฟังก์ชันคณิตศาสตร์ (sqrt, pow, π)
+- การสร้างฟังก์ชันคำนวณรูปทรงต่างๆ
+- การใช้ #define สำหรับค่าคงที่
+- การจัดระเบียบโค้ดแบบ modular
 
-// ✅ สามเหลี่ยม
-void calculate_triangle(double base, double height) {
-    double area = 0.5 * base * height;
-    ESP_LOGI(TAG, "\n=== สามเหลี่ยม ===");
-    ESP_LOGI(TAG, "ฐาน: %.2f ม. สูง: %.2f ม.", base, height);
-    ESP_LOGI(TAG, "พื้นที่: ½ × %.2f × %.2f = %.2f ตร.ม.", base, height, area);
-}
+### โครงสร้างโปรแกรม:
+```c
+1. กำหนดค่าคงที่ทางคณิตศาสตร์
+2. สร้างฟังก์ชันคำนวณรูปทรงต่างๆ
+3. แสดงผลแบบมีหน่วย
+4. เปรียบเทียบผลลัพธ์
+```
 
-// ✅ ทรงกรวย
-void calculate_cone(double radius, double height) {
-    double volume = (1.0/3.0) * PI * radius * radius * height;
-    ESP_LOGI(TAG, "\n=== ทรงกรวย ===");
-    ESP_LOGI(TAG, "รัศมี: %.2f ม. สูง: %.2f ม.", radius, height);
-    ESP_LOGI(TAG, "ปริมาตร: (1/3)π × %.0f² × %.0f = %.2f ลบ.ม.", radius, height, volume);
-}
+## 🚀 วิธีรัน
 
-// ✅ แปลงหน่วย
-void convert_area(double meters) {
-    double rai = meters / SQUARE_METERS_PER_RAI;
-    ESP_LOGI(TAG, "\n=== การแปลงหน่วย ===");
-    ESP_LOGI(TAG, "%.2f ตร.ม. = %.4f ไร่", meters, rai);
-}
+```bash
+cd projects/06_advanced_math/
+idf.py build
+idf.py qemu monitor
+```
+## 🚪 วิธีออกจาก Qemu
+``` c
+    หากต้องการออกจาก QEMU monitor ให้กด Ctrl+]
+``` 
 
-void app_main(void) {
-    ESP_LOGI(TAG, "🚀 เริ่มคำนวณคณิตศาสตร์ขั้นสูง\n");
+## 🎓 ท้าทาย
 
-    // รูปร่างต่างๆ
-    shape_t football_field = {"สนามฟุตบอล", 100.0, 60.0, 0.0};
-    shape_t swimming_pool = {"สระน้ำกลม", 5.0, 0.0, 2.0};
-    shape_t gift_box = {"กล่องของขวัญ", 20.0, 15.0, 10.0};
+ลองเพิ่ม:
+1. คำนวณพื้นที่สามเหลี่ยม
+2. คำนวณปริมาตรทรงกรวย
+3. แปลงหน่วย (เมตร → ตารางเมตร → ไร่)
 
-    calculate_rectangle(football_field);
-    vTaskDelay(pdMS_TO_TICKS(1000));
+## ✅ ผลลัพธ์ที่คาดหวัง
 
-    calculate_circle(swimming_pool);
-    vTaskDelay(pdMS_TO_TICKS(1000));
+```
+=== สนามฟุตบอล ===
+พื้นที่: 100 × 60 = 6,000 ตร.ม.
+ปริเมตร: 2×(100+60) = 320 ม.
 
-    calculate_box(gift_box);
-    vTaskDelay(pdMS_TO_TICKS(1000));
-
-    calculate_triangle(10.0, 8.0);  // ความท้าทาย 1
-    vTaskDelay(pdMS_TO_TICKS(1000));
-
-    calculate_cone(3.0, 5.0);       // ความท้าทาย 2
-    vTaskDelay(pdMS_TO_TICKS(1000));
-
-    convert_area(6400.0);          // ความท้าทาย 3
-    vTaskDelay(pdMS_TO_TICKS(1000));
-
-}
+=== สระน้ำกลม ===
+พื้นที่ผิวน้ำ: π × 5² = 78.54 ตร.ม.
+ปริมาตรน้ำ: π × 5² × 2 = 157.08 ลบ.ม.
+```
