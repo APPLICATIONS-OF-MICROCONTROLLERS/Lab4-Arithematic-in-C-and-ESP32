@@ -26,7 +26,7 @@ typedef enum {
 typedef struct {
     double result;
     error_code_t error;
-    char message[100];
+    char message[300];
 } calculation_result_t;
 
 // 🎨 ฟังก์ชันแสดง ASCII Art ตามสถานการณ์
@@ -234,6 +234,43 @@ calculation_result_t calculate_interest(double principal, double rate, int years
     return result;
 }
 
+// 👨‍💼 ฟังก์ชันจัดการข้อผิดพลาดอย่างมืออาชีพ
+void professional_error_handler(calculation_result_t result, const char* context) {
+    if (result.error == ERROR_NONE) return;
+
+    ESP_LOGE(TAG, "\n❗️[ERROR] เกิดข้อผิดพลาดใน: %s", context);
+    ESP_LOGE(TAG, "📌 รายละเอียด: %s", result.message);
+
+    switch(result.error) {
+        case ERROR_DIVISION_BY_ZERO:
+            ESP_LOGI(TAG, "💡 ข้อเสนอ: ตรวจสอบว่าตัวหารไม่เป็นศูนย์");
+            break;
+        case ERROR_INVALID_INPUT:
+            ESP_LOGI(TAG, "💡 ข้อเสนอ: รับเฉพาะตัวเลขที่ถูกต้อง เช่น 123.45");
+            break;
+        case ERROR_OUT_OF_RANGE:
+            ESP_LOGI(TAG, "💡 ข้อเสนอ: ใช้ค่าที่อยู่ในช่วงที่ระบบรองรับ");
+            break;
+        case ERROR_NEGATIVE_VALUE:
+            ESP_LOGI(TAG, "💡 ข้อเสนอ: หลีกเลี่ยงการใช้ค่าติดลบที่ไม่สมเหตุสมผล");
+            break;
+        case ERROR_OVERFLOW:
+            ESP_LOGI(TAG, "💡 ข้อเสนอ: ลดขนาดค่าหรือแยกการคำนวณออกเป็นขั้นตอนย่อย");
+            break;
+        case ERROR_UNDERFLOW:
+            ESP_LOGI(TAG, "💡 ข้อเสนอ: ใช้ค่าขั้นต่ำที่ปลอดภัยต่อการคำนวณ");
+            break;
+        default:
+            ESP_LOGI(TAG, "💡 ข้อเสนอ: ตรวจสอบการป้อนข้อมูลทั้งหมด");
+            break;
+    }
+
+    ESP_LOGI(TAG, "🛡️ ระบบได้จัดการข้อผิดพลาดโดยไม่ทำให้โปรแกรมหยุดทำงาน\n");
+
+    result = validate_money(-50.0, "เงินทอน");
+    professional_error_handler(result, "validate_money() ใน shop_scenario");
+}
+
 // 🍕 ฟังก์ชันจำลองสถานการณ์ร้านพิซซ่า
 void pizza_shop_scenario(void) {
     ESP_LOGI(TAG, "\n🍕 === สถานการณ์ร้านพิซซ่า ===");
@@ -248,10 +285,15 @@ void pizza_shop_scenario(void) {
     // กรณีมีปัญหา
     result = safe_divide(12, 0, "แบ่งพิซซ่า 12 ชิ้นให้ลูกค้า 0 คน");
     vTaskDelay(pdMS_TO_TICKS(2000));
+
+    result = safe_divide(12, 0, "แบ่งพิซซ่า 12 ชิ้นให้ลูกค้า 0 คน");
+    professional_error_handler(result, "safe_divide() ใน pizza_shop_scenario");
+    vTaskDelay(pdMS_TO_TICKS(2000));
     
     // กรณีฟื้นตัว
     ESP_LOGI(TAG, "\n🌞 ฝนหยุดแล้ว! มีลูกค้ามา 3 คน");
     result = safe_divide(12, 3, "แบ่งพิซซ่า 12 ชิ้นให้ลูกค้า 3 คน");
+
 }
 
 // 💰 ฟังก์ชันจำลองสถานการณ์ร้านขายของ
@@ -272,6 +314,10 @@ void shop_scenario(void) {
     result = validate_money(-50.0, "เงินทอน");
     vTaskDelay(pdMS_TO_TICKS(2000));
     
+    result = validate_money(-50.0, "เงินทอน");
+    professional_error_handler(result, "validate_money() ใน shop_scenario");
+    vTaskDelay(pdMS_TO_TICKS(2000));
+
     result = validate_money(25.75, "เงินทอน");
 }
 
@@ -297,6 +343,8 @@ void bank_scenario(void) {
     // กรณีแก้ไขแล้ว
     result = calculate_interest(100000, 3.0, 10);
 }
+
+
 
 // 📊 ฟังก์ชันสรุปความรู้
 void show_error_handling_summary(void) {
@@ -325,7 +373,7 @@ void app_main(void) {
     
     // รอสักครู่เพื่อให้ระบบเริ่มต้นเสร็จสิ้น
     vTaskDelay(pdMS_TO_TICKS(1000));
-    
+
     // จำลองสถานการณ์ต่างๆ
     pizza_shop_scenario();
     vTaskDelay(pdMS_TO_TICKS(3000));
@@ -338,6 +386,8 @@ void app_main(void) {
     
     // สรุปความรู้
     show_error_handling_summary();
+
+    
     
     ESP_LOGI(TAG, "\n✅ เสร็จสิ้นการเรียนรู้การจัดการข้อผิดพลาด!");
     ESP_LOGI(TAG, "🎓 ได้เรียนรู้: enum, struct, error codes, และการตรวจสอบข้อมูล");

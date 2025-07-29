@@ -49,7 +49,7 @@ typedef struct {
 // 🛒 โครงสร้างสินค้า
 typedef struct {
     int id;
-    char name[50];
+    char name[100];
     double price;
     int quantity;
     double total;

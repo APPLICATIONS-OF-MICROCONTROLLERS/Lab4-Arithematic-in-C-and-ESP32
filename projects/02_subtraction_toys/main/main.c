@@ -11,13 +11,21 @@ void app_main(void)
     ESP_LOGI(TAG, "=========================================");
     
     // ประกาศตัวแปรเก็บจำนวนของเล่น
-    int toys_have = 8;        // ของเล่นที่น้องมีอยู่
-    int toys_give_away = 3;   // ของเล่นที่แจกให้เพื่อน
+    int toys_have = 15;        // ของเล่นที่น้องมีอยู่
+    int toys_give_away = 7;   // ของเล่นที่แจกให้เพื่อน
     int toys_remaining;       // ของเล่นที่เหลือ
     
+    // เพิ่มหลังบรรทัด int toys_remaining;
+    if (toys_have >= toys_give_away) {
+        ESP_LOGI(TAG, "✅ ของเล่นพอแจก");
+    } else {
+    ESP_LOGI(TAG, "❌ ของเล่นไม่พอ! ขาดไป %d ชิ้น", 
+        toys_give_away - toys_have);
+    }
+
     // แสดงข้อมูลเริ่มต้น
     ESP_LOGI(TAG, "📖 โจทย์:");
-    ESP_LOGI(TAG, "   น้องมีของเล่น: %d ชิ้น", toys_have);
+    ESP_LOGI(TAG, "   น้องมีของเล่น: %d ชิ้น", toys_have); 
     ESP_LOGI(TAG, "   เอาไปแจกให้เพื่อน: %d ชิ้น", toys_give_away);
     ESP_LOGI(TAG, "   ❓ น้องเหลือของเล่นกี่ชิ้น?");
     ESP_LOGI(TAG, "");
@@ -35,6 +43,7 @@ void app_main(void)
     
     // คำนวณผลลัพธ์ (การลบ)
     toys_remaining = toys_have - toys_give_away;
+
     
     // แสดงขั้นตอนการคิด
     ESP_LOGI(TAG, "🧮 ขั้นตอนการคิด:");
@@ -53,6 +62,15 @@ void app_main(void)
     ESP_LOGI(TAG, "   ของเล่นเดิม: 🧸🚗🎲🧩🎮🧸🚁🎯 (%d ชิ้น)", toys_have);
     ESP_LOGI(TAG, "   แจกให้เพื่อน: 🧸🚗🎲 (%d ชิ้น)", toys_give_away);
     ESP_LOGI(TAG, "   เหลืออยู่:   🧩🎮🧸🚁🎯 (%d ชิ้น)", toys_remaining);
+    ESP_LOGI(TAG, "");
+
+    int dolls = 5;        // ตุ๊กตา
+    int robots = 2;       // หุ่นยนต์
+    int total_toys = toys_have + dolls + robots;
+
+    ESP_LOGI(TAG, "🪆 ตุ๊กตา: %d ตัว", dolls);
+    ESP_LOGI(TAG, "🤖 หุ่นยนต์: %d ตัว", robots);
+    ESP_LOGI(TAG, "🎯 ของเล่นทั้งหมด: %d ชิ้น", total_toys);
     ESP_LOGI(TAG, "");
     
     // ตัวอย่างเพิ่มเติม
@@ -102,6 +120,21 @@ void app_main(void)
     
     ESP_LOGI(TAG, "🎉 จบโปรแกรมนับของเล่นของน้อง!");
     ESP_LOGI(TAG, "📖 อ่านต่อในโปรเจคถัดไป: 03_multiplication_candies");
+    ESP_LOGI(TAG, "");
+
+    ESP_LOGI(TAG, "🎁 เริ่มต้นโปรแกรมแจกของเล่น 🎁");
+    ESP_LOGI(TAG, "===================================");
+
+    // ข้อมูลเริ่มต้น
+    int friends = 10;            // จำนวนเพื่อน
+    int toys_per_friend = 2;     // จำนวนของเล่นที่จะแจกต่อคน
+    int toys_at_home = 15;          // จำนวนของเล่นที่มีอยู่
+
+    // คำนวณ
+    int toys_needed = friends * toys_per_friend;
+    int toys_missing = toys_needed - toys_at_home;
+
+    ESP_LOGI(TAG, "   ถ้าน้องมีของเล่น %d ชิ้น จะขาด %d ชิ้น", toys_at_home, toys_missing);
     
     vTaskDelay(2000 / portTICK_PERIOD_MS);
 }

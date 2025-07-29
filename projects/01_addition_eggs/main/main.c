@@ -12,10 +12,12 @@ void app_main(void)
     ESP_LOGI(TAG, "=====================================");
     
     // ประกาศตัวแปรเก็บจำนวนไข่
-    int eggs_already_have = 4;    // ไข่ไก่ที่แม่มีอยู่แล้ว
-    int eggs_new_today = 2;       // ไข่ไก่ที่ไก่ออกวันนี้
+    int eggs_already_have = 8;    // ไข่ไก่ที่แม่มีอยู่แล้ว
+    int eggs_new_today = 3;       // ไข่ไก่ที่ไก่ออกวันนี้
+    int duck_eggs = 3;            // ไข่เป็ดที่แม่มี
     int total_eggs;               // ไข่ไก่ทั้งหมด
-    
+    int total_all_eggs;           // ไข่ทั้งหมด (ไก่ + เป็ด)
+
     // แสดงข้อมูลเริ่มต้น
     ESP_LOGI(TAG, "📖 โจทย์:");
     ESP_LOGI(TAG, "   แม่มีไข่ไก่อยู่แล้ว: %d ฟอง", eggs_already_have);
@@ -28,7 +30,12 @@ void app_main(void)
     
     // คำนวณผลรวม (การบวก)
     total_eggs = eggs_already_have + eggs_new_today;
-    
+    total_all_eggs = total_eggs + duck_eggs; // รวมไข่เป็ดด้วย
+
+    // แสดงผลไข่เป็ด
+    ESP_LOGI(TAG, "🦆 และแม่มีไข่เป็ด: %d ฟอง", duck_eggs);
+    ESP_LOGI(TAG, "🥚 ไข่ทั้งหมด (ไก่+เป็ด): %d ฟอง", total_all_eggs);
+
     // แสดงขั้นตอนการคิด
     ESP_LOGI(TAG, "🧮 ขั้นตอนการคิด:");
     ESP_LOGI(TAG, "   ไข่ไก่ที่มีอยู่ + ไข่ไก่ที่ออกใหม่");
@@ -39,6 +46,7 @@ void app_main(void)
     // แสดงคำตอบ
     ESP_LOGI(TAG, "✅ คำตอบ:");
     ESP_LOGI(TAG, "   วันนี้แม่มีไข่ไก่ทั้งหมด %d ฟอง", total_eggs);
+    ESP_LOGI(TAG, "   ไข่ทั้งหมดไข่ไก่และไข่เป็ด %d ฟอง", total_all_eggs);
     ESP_LOGI(TAG, "");
     
     // แสดงภาพประกอบ (ASCII Art)
@@ -77,7 +85,38 @@ void app_main(void)
     
     ESP_LOGI(TAG, "🎉 จบโปรแกรมนับไข่ไก่ของแม่!");
     ESP_LOGI(TAG, "📖 อ่านต่อในโปรเจคถัดไป: 02_subtraction_toys");
-    
+    ESP_LOGI(TAG, "");
+
+    ESP_LOGI(TAG, "🍎 เริ่มต้นโปรแกรมนับแอปเปิ้ลในตะกร้า 🍎");
+    ESP_LOGI(TAG, "=====================================");
+
+    // ประกาศตัวแปรเก็บจำนวนไข่
+    int apples_morning = 5;       // แอปเปิ้ลตอนเช้า
+    int apples_bought = 4;        // แอปเปิ้ลที่ซื้อเพิ่ม
+    int total_apples;             // แอปเปิ้ลที่เหลือ
+
+    // คำนวณผลรวม (การบวก)
+    total_apples = apples_morning + apples_bought;
+
+    // แสดงขั้นตอนการคิด
+    ESP_LOGI(TAG, "🧮 ขั้นตอนการคิด:");
+    ESP_LOGI(TAG, "   แอปเปิ้ลตอนเช้า + ที่ซื้อเพิ่ม");
+    ESP_LOGI(TAG, "   = %d + %d", apples_morning, apples_bought);
+    ESP_LOGI(TAG, "   = %d ผล", total_apples);
+    ESP_LOGI(TAG, "");
+
+    // แสดงคำตอบ
+    ESP_LOGI(TAG, "✅ คำตอบ:");
+    ESP_LOGI(TAG, "   ตอนนี้ในตะกร้ามีแอปเปิ้ลทั้งหมด %d ผล", total_apples);
+    ESP_LOGI(TAG, "");
+
+    // แสดงภาพประกอบ (ASCII Art)
+    ESP_LOGI(TAG, "🎨 ภาพประกอบ:");
+    ESP_LOGI(TAG, "   แอปเปิ้ลตอนเช้า: 🍎🍎🍎🍎🍎 (%d ผล)", apples_morning);
+    ESP_LOGI(TAG, "   ซื้อเพิ่ม:       🍏🍏🍏🍏 (%d ผล)", apples_bought);
+    ESP_LOGI(TAG, "   แอปเปิ้ลทั้งหมด: 🍎 x %d ผล", total_apples);
+    ESP_LOGI(TAG, "");
+
     // รอสักครู่ก่อนจบโปรแกรม
     vTaskDelay(2000 / portTICK_PERIOD_MS);
 }

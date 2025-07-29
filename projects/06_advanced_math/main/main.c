@@ -128,6 +128,43 @@ void calculate_triangle_bonus(void) {
              side1, side2, side3, perimeter);
     ESP_LOGI(TAG, "╚═══════════════════════════════════════╝");
 }
+// 📐 ฟังก์ชันคำนวณพื้นที่สามเหลี่ยมทั่วไป
+void calculate_triangle_area(double base, double height) {
+    double area = 0.5 * base * height;
+
+    ESP_LOGI(TAG, "\n📐 พื้นที่สามเหลี่ยมทั่วไป");
+    ESP_LOGI(TAG, "╔══════════════════════════════════╗");
+    ESP_LOGI(TAG, "║ 📏 ฐาน: %.2f เมตร", base);
+    ESP_LOGI(TAG, "║ 📏 สูง: %.2f เมตร", height);
+    ESP_LOGI(TAG, "║ 📐 พื้นที่: ½×%.2f×%.2f = %.2f ตร.ม.", base, height, area);
+    ESP_LOGI(TAG, "╚══════════════════════════════════╝");
+}
+
+// 🔺 ฟังก์ชันคำนวณปริมาตรทรงกรวย
+void calculate_cone_volume(double radius, double height) {
+    double volume = (1.0 / 3.0) * PI * radius * radius * height;
+
+    ESP_LOGI(TAG, "\n🔺 ปริมาตรทรงกรวย");
+    ESP_LOGI(TAG, "╔══════════════════════════════════╗");
+    ESP_LOGI(TAG, "║ 📏 รัศมี: %.2f เมตร", radius);
+    ESP_LOGI(TAG, "║ 📏 สูง: %.2f เมตร", height);
+    ESP_LOGI(TAG, "║ 📐 ปริมาตร: (1/3)×π×%.2f²×%.2f = %.2f ลบ.ม.", radius, height, volume);
+    ESP_LOGI(TAG, "╚══════════════════════════════════╝");
+}
+
+// 🔄 ฟังก์ชันแปลงหน่วยพื้นที่
+void convert_area_units(double length, double width) {
+    double area_m2 = length * width;
+    double area_rai = area_m2 / SQUARE_METERS_TO_RAI;
+
+    ESP_LOGI(TAG, "\n🔄 การแปลงหน่วยพื้นที่");
+    ESP_LOGI(TAG, "╔══════════════════════════════════╗");
+    ESP_LOGI(TAG, "║ 📏 ยาว: %.2f เมตร", length);
+    ESP_LOGI(TAG, "║ 📏 กว้าง: %.2f เมตร", width);
+    ESP_LOGI(TAG, "║ 📐 พื้นที่: %.2f ตร.ม.", area_m2);
+    ESP_LOGI(TAG, "║ 🌾 เท่ากับ: %.4f ไร่", area_rai);
+    ESP_LOGI(TAG, "╚══════════════════════════════════╝");
+}
 
 void app_main(void) {
     ESP_LOGI(TAG, "🚀 เริ่มต้นโปรแกรมคณิตศาสตร์ขั้นสูง!");
@@ -187,6 +224,19 @@ void app_main(void) {
     
     // โบนัสท้าทาย
     calculate_triangle_bonus();
+    vTaskDelay(pdMS_TO_TICKS(2000));
+
+    // พื้นที่สามเหลี่ยมทั่วไป
+    calculate_triangle_area(12.0, 7.5);         
+    vTaskDelay(pdMS_TO_TICKS(1500));
+
+    // ปริมาตรทรงกรวย
+    calculate_cone_volume(3.0, 10.0);           
+    vTaskDelay(pdMS_TO_TICKS(1500));
+
+    // แปลงหน่วยพื้นที่
+    convert_area_units(40.0, 60.0);             
+
     
     ESP_LOGI(TAG, "\n✅ เสร็จสิ้นการคำนวณทั้งหมด!");
     ESP_LOGI(TAG, "🎓 ได้เรียนรู้: คณิตศาสตร์ขั้นสูง, struct, #define, และฟังก์ชันคณิตศาสตร์");
