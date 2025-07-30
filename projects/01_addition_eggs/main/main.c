@@ -12,10 +12,11 @@ void app_main(void)
     ESP_LOGI(TAG, "=====================================");
     
     // ประกาศตัวแปรเก็บจำนวนไข่
-    int eggs_already_have = 4;    // ไข่ไก่ที่แม่มีอยู่แล้ว
-    int eggs_new_today = 2;       // ไข่ไก่ที่ไก่ออกวันนี้
+    int eggs_already_have = 8;    // ไข่ไก่ที่แม่มีอยู่แล้ว
+    int eggs_new_today = 3;       // ไข่ไก่ที่ไก่ออกวันนี้
     int total_eggs;               // ไข่ไก่ทั้งหมด
-    
+    int duck_eggs = 3;            // ไข่เป็ดที่แม่มี
+    int total_all_eggs;           // ไข่ทั้งหมด (ไก่ + เป็ด)
     // แสดงข้อมูลเริ่มต้น
     ESP_LOGI(TAG, "📖 โจทย์:");
     ESP_LOGI(TAG, "   แม่มีไข่ไก่อยู่แล้ว: %d ฟอง", eggs_already_have);
@@ -27,7 +28,8 @@ void app_main(void)
     vTaskDelay(3000 / portTICK_PERIOD_MS);
     
     // คำนวณผลรวม (การบวก)
-    total_eggs = eggs_already_have + eggs_new_today;
+    int total_eggs = eggs_already_have + eggs_new_today;
+    int total_all_eggs = total_eggs + duck_eggs;
     
     // แสดงขั้นตอนการคิด
     ESP_LOGI(TAG, "🧮 ขั้นตอนการคิด:");
@@ -67,6 +69,15 @@ void app_main(void)
     ESP_LOGI(TAG, "   จะได้ไข่ทั้งหมด %d + %d = %d ฟอง", example2_old, example2_new, example2_total);
     ESP_LOGI(TAG, "");
     
+    //สร้างโจทย์เอง
+    int apples_in_basket = 5;
+    int apples_bought_today = 4;
+    int total_apples = apples_in_basket + apples_bought_today;
+
+    ESP_LOGI(TAG, " แอปเปิ้ลในตะกร้าเดิม: %d ลูก", apples_in_basket);
+    ESP_LOGI(TAG, " วันนี้ซื้อเพิ่ม: %d ลูก", apples_bought_today);
+    ESP_LOGI(TAG, " แอปเปิ้ลทั้งหมด: %d ลูก", total_apples);
+
     // สรุปการเรียนรู้
     ESP_LOGI(TAG, "📚 สิ่งที่เรียนรู้:");
     ESP_LOGI(TAG, "   1. การบวกเลข (Addition): a + b = c");

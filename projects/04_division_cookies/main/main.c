@@ -11,10 +11,19 @@ void app_main(void)
     ESP_LOGI(TAG, "================================");
     
     // ประกาศตัวแปรเก็บจำนวนคุกกี้
-    int total_cookies = 12;        // คุกกี้ทั้งหมด
-    int number_of_friends = 4;     // จำนวนเพื่อน
+    int total_cookies = 24;        // คุกกี้ทั้งหมด
+    int number_of_friends = 6;     // จำนวนเพื่อน
     int cookies_per_person;        // คุกกี้ต่อคน
     int remaining_cookies;         // คุกกี้ที่เหลือ
+
+     cookies_per_person = total_cookies ;
+     remaining_cookies = total_cookies ;
+
+    if (remaining_cookies == 0) {
+    ESP_LOGI(TAG, "✅ หารลงตัว! ทุกคนได้เท่ากัน");
+} else {
+    ESP_LOGI(TAG, "⚠️ หารไม่ลงตัว! เหลือ %d ชิ้น", remaining_cookies);
+}
     
     // แสดงข้อมูลเริ่มต้น
     ESP_LOGI(TAG, "📖 โจทย์:");
@@ -142,6 +151,15 @@ void app_main(void)
     ESP_LOGI(TAG, "   5. การหารตัวเลขด้วยตัวมันเองจะได้ 1");
     ESP_LOGI(TAG, "");
     
+    int cookies = 30;
+    ESP_LOGI(TAG, "🔍 คุกกี้ %d ชิ้น หารลงตัวกับ:", cookies);
+
+    for (int people = 1; people <= 10; people++) {
+    if (cookies % people == 0) {
+        ESP_LOGI(TAG, "   ✅ %d คน → คนละ %d ชิ้น", 
+                 people, cookies / people);
+    }
+    }
     // สรุปการเรียนรู้
     ESP_LOGI(TAG, "📚 สิ่งที่เรียนรู้:");
     ESP_LOGI(TAG, "   1. การหารเลข (Division): a ÷ b = c");

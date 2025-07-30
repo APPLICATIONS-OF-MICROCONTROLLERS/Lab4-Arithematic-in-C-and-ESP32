@@ -78,6 +78,8 @@ void calculate_box(shape_t shape) {
     ESP_LOGI(TAG, "║ 📐 เท่ากับ: %.6f ลิตร", volume / 1000.0);
     ESP_LOGI(TAG, "╚══════════════════════════════════════╝");
 }
+    
+
 
 // 📊 ฟังก์ชันเปรียบเทียบผลลัพธ์
 void compare_results(void) {
